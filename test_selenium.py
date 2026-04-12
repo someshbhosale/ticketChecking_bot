@@ -53,8 +53,10 @@ def send_telegram_message(match, change_type="NEW", old_status=None):
 
 # ------------------- STEP 4: Headers -------------------
 headers = {
-    "User-Agent": "Mozilla/5.0",
-    "Accept": "application/json"
+    "User-Agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Mobile Safari/537.36",
+    "Accept": "application/json, text/plain, */*",
+    "Origin": "https://shop.royalchallengers.com",
+    "Referer": "https://shop.royalchallengers.com/",
 }
 
 # ------------------- STEP 5: Polling Loop -------------------
@@ -66,6 +68,7 @@ while True:
         response.raise_for_status()
 
         data = response.json()
+        print(data)
         matches = data.get("result", [])
 
         new_matches = []
